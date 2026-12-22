@@ -1,0 +1,993 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Integer Battle PRO</title>
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@700;900&family=Nunito:wght@400;700;900&display=swap" rel="stylesheet">
+
+<style>
+:root {
+  --bg: #0d0d1a;
+  --card: #16163a;
+  --accent: #00e5ff;
+  --accent2: #ff4fcf;
+  --text: #e8eaff;
+  --muted: #8888bb;
+  --danger: #ff3d6b;
+  --success: #00ffaa;
+  --border: rgba(0,229,255,0.18);
+  --font-display: 'Orbitron', monospace;
+  --font-body: 'Nunito', sans-serif;
+}
+
+/* TEMA CERAH */
+body.theme-light {
+  --bg: #f0f4ff;
+  --card: #ffffff;
+  --accent: #5c6ef8;
+  --accent2: #e91e8c;
+  --text: #1a1a3e;
+  --muted: #6677aa;
+  --danger: #e53935;
+  --success: #00897b;
+  --border: rgba(92,110,248,0.2);
+}
+
+/* TEMA HUTAN */
+body.theme-nature {
+  --bg: #0d1f13;
+  --card: #122b1a;
+  --accent: #39d353;
+  --accent2: #ffd600;
+  --text: #d8f5dc;
+  --muted: #6aab78;
+  --danger: #ff5252;
+  --success: #b9f6ca;
+  --border: rgba(57,211,83,0.2);
+}
+
+/* TEMA SENJA */
+body.theme-sunset {
+  --bg: #1a0a00;
+  --card: #2d1200;
+  --accent: #ff8c00;
+  --accent2: #ff3d5a;
+  --text: #fff5e6;
+  --muted: #c4885a;
+  --danger: #ff1744;
+  --success: #76ff03;
+  --border: rgba(255,140,0,0.22);
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  font-family: var(--font-body);
+  background: var(--bg);
+  color: var(--text);
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+  transition: background 0.4s, color 0.4s;
+  position: relative;
+  overflow-x: hidden;
+}
+
+/* ANIMASI LATAR */
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  background:
+    radial-gradient(ellipse 60% 40% at 20% 20%, rgba(0,229,255,0.07) 0%, transparent 70%),
+    radial-gradient(ellipse 50% 50% at 80% 80%, rgba(255,79,207,0.06) 0%, transparent 70%);
+  pointer-events: none;
+  z-index: 0;
+}
+
+body.theme-light::before {
+  background:
+    radial-gradient(ellipse 60% 40% at 20% 20%, rgba(92,110,248,0.09) 0%, transparent 70%),
+    radial-gradient(ellipse 50% 50% at 80% 80%, rgba(233,30,140,0.07) 0%, transparent 70%);
+}
+
+body.theme-nature::before {
+  background:
+    radial-gradient(ellipse 60% 40% at 20% 20%, rgba(57,211,83,0.08) 0%, transparent 70%),
+    radial-gradient(ellipse 50% 50% at 80% 80%, rgba(255,214,0,0.06) 0%, transparent 70%);
+}
+
+body.theme-sunset::before {
+  background:
+    radial-gradient(ellipse 60% 40% at 20% 20%, rgba(255,140,0,0.09) 0%, transparent 70%),
+    radial-gradient(ellipse 50% 50% at 80% 80%, rgba(255,61,90,0.07) 0%, transparent 70%);
+}
+
+.container {
+  width: 100%;
+  max-width: 460px;
+  position: relative;
+  z-index: 1;
+}
+
+/* HEADER */
+.header {
+  text-align: center;
+  margin-bottom: 20px;
+}
+
+.header h1 {
+  font-family: var(--font-display);
+  font-size: 1.7rem;
+  background: linear-gradient(90deg, var(--accent), var(--accent2));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+}
+
+.header p {
+  color: var(--muted);
+  font-size: 0.82rem;
+  margin-top: 4px;
+}
+
+/* TEMA SELECTOR */
+.theme-bar {
+  display: flex;
+  justify-content: center;
+  gap: 8px;
+  margin-bottom: 16px;
+}
+
+.theme-btn {
+  width: 28px; height: 28px;
+  border-radius: 50%;
+  border: 2px solid transparent;
+  cursor: pointer;
+  transition: transform 0.2s, border-color 0.2s;
+}
+.theme-btn:hover { transform: scale(1.2); }
+.theme-btn.active { border-color: var(--accent); transform: scale(1.15); }
+.theme-btn.t-dark  { background: linear-gradient(135deg, #0d0d1a 50%, #00e5ff 50%); }
+.theme-btn.t-light { background: linear-gradient(135deg, #f0f4ff 50%, #5c6ef8 50%); }
+.theme-btn.t-nature{ background: linear-gradient(135deg, #0d1f13 50%, #39d353 50%); }
+.theme-btn.t-sunset{ background: linear-gradient(135deg, #1a0a00 50%, #ff8c00 50%); }
+
+/* CARD */
+.card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 18px;
+  padding: 24px 22px;
+  margin-bottom: 16px;
+  box-shadow: 0 8px 32px rgba(0,0,0,0.28);
+  transition: background 0.4s, border-color 0.4s;
+}
+
+.card-title {
+  font-family: var(--font-display);
+  font-size: 0.7rem;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  color: var(--accent);
+  margin-bottom: 16px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.card-title::after {
+  content: '';
+  flex: 1;
+  height: 1px;
+  background: var(--border);
+}
+
+/* FORM FIELDS */
+.field {
+  margin-bottom: 12px;
+}
+.field label {
+  display: block;
+  font-size: 0.78rem;
+  color: var(--muted);
+  margin-bottom: 5px;
+  font-weight: 700;
+}
+.field select,
+.field input[type="number"],
+.field input[type="text"] {
+  width: 100%;
+  background: rgba(255,255,255,0.05);
+  border: 1.5px solid var(--border);
+  border-radius: 10px;
+  color: var(--text);
+  padding: 11px 14px;
+  font-family: var(--font-body);
+  font-size: 0.95rem;
+  outline: none;
+  transition: border-color 0.2s, background 0.2s;
+  appearance: auto;
+}
+
+body.theme-light .field select,
+body.theme-light .field input {
+  background: #f5f7ff;
+  color: #1a1a3e;
+}
+
+.field select:focus,
+.field input:focus {
+  border-color: var(--accent);
+  background: rgba(0,229,255,0.04);
+}
+
+/* LEVEL BUTTONS */
+.level-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  gap: 10px;
+}
+
+.level-btn {
+  background: transparent;
+  border: 1.5px solid var(--border);
+  border-radius: 12px;
+  color: var(--text);
+  padding: 14px 6px;
+  cursor: pointer;
+  font-family: var(--font-body);
+  font-size: 0.82rem;
+  font-weight: 700;
+  transition: all 0.22s;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+}
+.level-btn .lv-num {
+  font-family: var(--font-display);
+  font-size: 1.2rem;
+  color: var(--accent);
+}
+.level-btn:not(.locked):hover {
+  background: rgba(0,229,255,0.07);
+  border-color: var(--accent);
+  transform: translateY(-2px);
+  box-shadow: 0 4px 18px rgba(0,229,255,0.13);
+}
+.level-btn.locked {
+  opacity: 0.35;
+  cursor: not-allowed;
+}
+.level-btn.active-level {
+  border-color: var(--accent);
+  background: rgba(0,229,255,0.1);
+}
+
+/* GAME AREA */
+#game { display: none; }
+
+.hud {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: rgba(0,0,0,0.2);
+  border-radius: 10px;
+  padding: 10px 16px;
+  margin-bottom: 18px;
+  font-family: var(--font-display);
+  font-size: 0.85rem;
+  letter-spacing: 1px;
+}
+.hud-item { display: flex; align-items: center; gap: 6px; }
+.hud-item.life { color: var(--danger); }
+.hud-item.time { color: var(--accent2); }
+.hud-item.pts  { color: var(--success); }
+
+.progress-bar {
+  height: 5px;
+  background: var(--border);
+  border-radius: 999px;
+  margin-bottom: 22px;
+  overflow: hidden;
+}
+.progress-fill {
+  height: 100%;
+  background: linear-gradient(90deg, var(--accent), var(--accent2));
+  border-radius: 999px;
+  transition: width 0.3s;
+}
+
+.question-box {
+  text-align: center;
+  padding: 24px 10px;
+  margin-bottom: 18px;
+}
+.question-label {
+  font-size: 0.75rem;
+  color: var(--muted);
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  margin-bottom: 10px;
+}
+.question-text {
+  font-family: var(--font-display);
+  font-size: 2.4rem;
+  color: var(--text);
+  line-height: 1.2;
+}
+.question-badge {
+  font-size: 0.75rem;
+  color: var(--muted);
+  margin-top: 8px;
+}
+
+.answer-row {
+  display: flex;
+  gap: 10px;
+}
+.answer-row input {
+  flex: 1;
+  background: rgba(255,255,255,0.05);
+  border: 2px solid var(--border);
+  border-radius: 12px;
+  color: var(--text);
+  padding: 13px 16px;
+  font-family: var(--font-display);
+  font-size: 1.3rem;
+  text-align: center;
+  outline: none;
+  transition: border-color 0.2s;
+}
+body.theme-light .answer-row input { background: #f5f7ff; color: #1a1a3e; }
+.answer-row input:focus { border-color: var(--accent); }
+
+.btn-main {
+  background: linear-gradient(135deg, var(--accent), var(--accent2));
+  border: none;
+  border-radius: 12px;
+  color: #fff;
+  padding: 13px 22px;
+  font-family: var(--font-display);
+  font-size: 0.85rem;
+  font-weight: 700;
+  cursor: pointer;
+  letter-spacing: 1px;
+  transition: opacity 0.2s, transform 0.15s;
+  white-space: nowrap;
+}
+.btn-main:hover { opacity: 0.88; transform: translateY(-1px); }
+.btn-main:active { transform: scale(0.97); }
+
+/* FEEDBACK POP */
+.feedback {
+  text-align: center;
+  height: 28px;
+  font-size: 1.1rem;
+  font-weight: 700;
+  margin-bottom: 4px;
+}
+.feedback.correct { color: var(--success); }
+.feedback.wrong   { color: var(--danger); }
+
+/* OVERLAY */
+.overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.82);
+  z-index: 100;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  backdrop-filter: blur(6px);
+}
+.overlay-box {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 22px;
+  padding: 32px 28px;
+  max-width: 420px;
+  width: 100%;
+  text-align: center;
+  box-shadow: 0 20px 60px rgba(0,0,0,0.5);
+  animation: popIn 0.3s cubic-bezier(.34,1.56,.64,1);
+}
+@keyframes popIn {
+  from { transform: scale(0.7); opacity: 0; }
+  to   { transform: scale(1);   opacity: 1; }
+}
+.overlay-icon { font-size: 3rem; margin-bottom: 10px; }
+.overlay-title {
+  font-family: var(--font-display);
+  font-size: 1.4rem;
+  color: var(--accent);
+  margin-bottom: 8px;
+}
+.overlay-sub {
+  color: var(--muted);
+  font-size: 0.88rem;
+  margin-bottom: 20px;
+}
+.pembahasan-list {
+  text-align: left;
+  background: rgba(0,0,0,0.15);
+  border-radius: 10px;
+  padding: 14px 16px;
+  margin-bottom: 20px;
+  font-size: 0.85rem;
+  line-height: 1.9;
+  max-height: 180px;
+  overflow-y: auto;
+  font-family: var(--font-display);
+  letter-spacing: 0.5px;
+}
+body.theme-light .pembahasan-list { background: rgba(0,0,0,0.05); }
+
+.overlay-btns { display: flex; gap: 10px; justify-content: center; }
+
+/* SHAKE ANIMATION */
+@keyframes shake {
+  0%,100% { transform: translateX(0); }
+  25% { transform: translateX(-8px); }
+  75% { transform: translateX(8px); }
+}
+.shake { animation: shake 0.3s ease; }
+
+/* PULSE GLOW */
+@keyframes glow {
+  0%,100% { box-shadow: 0 0 0 0 rgba(0,229,255,0); }
+  50% { box-shadow: 0 0 18px 4px rgba(0,229,255,0.35); }
+}
+.glow { animation: glow 0.4s ease; }
+
+/* KADALUARSA */
+.expired-screen {
+  text-align: center;
+  padding: 40px 20px;
+}
+.expired-screen h2 {
+  font-family: var(--font-display);
+  font-size: 1.3rem;
+  color: var(--danger);
+  margin: 16px 0 8px;
+}
+.expired-screen p { color: var(--muted); font-size: 0.88rem; }
+
+/* FULLSCREEN BUTTON */
+.fs-btn {
+  position: fixed;
+  bottom: 16px;
+  right: 16px;
+  z-index: 50;
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  color: var(--accent);
+  padding: 8px 12px;
+  font-size: 1.1rem;
+  cursor: pointer;
+  transition: opacity 0.2s;
+}
+.fs-btn:hover { opacity: 0.7; }
+
+/* NUMPAD MOBILE */
+.numpad {
+  display: none;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+  margin-top: 12px;
+}
+@media (hover: none) and (pointer: coarse) {
+  .numpad { display: grid; }
+}
+.numpad-btn {
+  background: rgba(255,255,255,0.07);
+  border: 1.5px solid var(--border);
+  border-radius: 10px;
+  color: var(--text);
+  font-family: var(--font-display);
+  font-size: 1.2rem;
+  padding: 14px 6px;
+  cursor: pointer;
+  transition: background 0.15s, transform 0.1s;
+  user-select: none;
+  -webkit-user-select: none;
+}
+.numpad-btn:active { background: rgba(0,229,255,0.18); transform: scale(0.95); }
+.numpad-btn.minus  { color: var(--accent2); }
+.numpad-btn.del    { color: var(--danger); }
+body.theme-light .numpad-btn { background: #eef0ff; }
+
+/* RESPONSIVE */
+@media (max-width: 480px) {
+  .question-text { font-size: 1.9rem; }
+  .card { padding: 18px 14px; }
+  .level-btn .lv-num { font-size: 1rem; }
+}
+</style>
+<style type="text/css"> #turnkey-credit { font-family: Tahoma,Sans,Arial,Helvetica,Verdana,sans-serif; font-size: 11px; text-align: center; } #turnkey-credit a { text-decoration: none; } #turnkey-credit a:hover { text-decoration: underline; } </style></head>
+<body class="theme-dark">
+
+<!-- FULLSCREEN BUTTON -->
+<button class="fs-btn" onclick="toggleFullscreen()" title="Fullscreen">⛶</button>
+
+<div class="container" id="mainContainer">
+
+  <!-- HEADER -->
+  <div class="header">
+    <h1>⚔️ Operasi Dasar</h1>
+    <p>Penjumlahan &amp; Pengurangan Bilangan Bulat</p>
+  </div>
+
+  <!-- TEMA SELECTOR -->
+  <div class="theme-bar">
+    <button class="theme-btn t-dark active" onclick="setTheme('dark','theme-dark',this)"   title="Galaxy"></button>
+    <button class="theme-btn t-light"       onclick="setTheme('light','theme-light',this)" title="Siang"></button>
+    <button class="theme-btn t-nature"      onclick="setTheme('nature','theme-nature',this)" title="Hutan"></button>
+    <button class="theme-btn t-sunset"      onclick="setTheme('sunset','theme-sunset',this)" title="Senja"></button>
+  </div>
+
+  <!-- IDENTITAS -->
+  <div class="card" id="cardIdentitas">
+    <div class="card-title">👤 Identitas Siswa</div>
+
+    <div class="field">
+      <label>Kelas</label>
+      <select id="kelas">
+        <option value="">— Pilih Kelas —</option>
+        <option>XI-01</option>
+        <option>XI-02</option>
+        <option>XI-03</option>
+        <option>XI-04</option>
+      </select>
+    </div>
+
+    <div class="field">
+      <label>No. Presensi (1–36)</label>
+      <input type="number" id="no" placeholder="Contoh: 12" min="1" max="36">
+    </div>
+
+    <div class="field">
+      <label>Nama Singkat</label>
+      <input type="text" id="nama" placeholder="Contoh: Budi S.">
+    </div>
+  </div>
+
+  <!-- LEVEL -->
+  <div class="card" id="cardLevel">
+    <div class="card-title">🎯 Pilih Level</div>
+    <div class="level-grid">
+      <button class="level-btn" id="btnLevel1" onclick="startGame(1)">
+        <span class="lv-num">1</span>
+        <span style="color:var(--muted);font-size:0.78rem">10 menit</span>
+      </button>
+      <button class="level-btn locked" id="btnLevel2" onclick="tryLevel(2)">
+        <span class="lv-num">2</span>
+        <span id="lockLabel2" style="color:var(--muted);font-size:0.72rem">🔒 Terkunci</span>
+      </button>
+      <button class="level-btn locked" id="btnLevel3" onclick="tryLevel(3)">
+        <span class="lv-num">3</span>
+        <span id="lockLabel3" style="color:var(--muted);font-size:0.72rem">🔒 Terkunci</span>
+      </button>
+    </div>
+  </div>
+
+  <!-- GAME AREA -->
+  <div class="card" id="game">
+    <!-- HUD -->
+    <div class="hud">
+      <div class="hud-item life">❤️ <span id="lifeDisplay">—</span></div>
+      <div class="hud-item pts">✅ <span id="scoreDisplay">0</span>/8</div>
+      <div class="hud-item time">⏳ <span id="timeDisplay">—</span></div>
+    </div>
+
+    <!-- PROGRESS -->
+    <div class="progress-bar">
+      <div class="progress-fill" id="progressFill" style="width:0%"></div>
+    </div>
+
+    <!-- SOAL -->
+    <div class="question-box">
+      <div class="question-label">Soal</div>
+      <div class="question-text" id="questionText">?</div>
+      <div class="question-badge" id="questionBadge">Pertanyaan 1 dari 8</div>
+    </div>
+
+    <!-- FEEDBACK -->
+    <div class="feedback" id="feedback"></div>
+
+    <!-- JAWABAN -->
+    <div class="answer-row">
+      <input type="text" inputmode="text" id="answer" placeholder="Jawaban..." autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" onkeydown="if(event.key==='Enter') checkAnswer()">
+      <button class="btn-main" onclick="checkAnswer()">JAWAB →</button>
+    </div>
+
+    <!-- NUMPAD MOBILE (otomatis muncul di layar sentuh) -->
+    <div class="numpad" id="numpad">
+      <button class="numpad-btn" onclick="numpadPress('7')">7</button>
+      <button class="numpad-btn" onclick="numpadPress('8')">8</button>
+      <button class="numpad-btn" onclick="numpadPress('9')">9</button>
+      <button class="numpad-btn" onclick="numpadPress('4')">4</button>
+      <button class="numpad-btn" onclick="numpadPress('5')">5</button>
+      <button class="numpad-btn" onclick="numpadPress('6')">6</button>
+      <button class="numpad-btn" onclick="numpadPress('1')">1</button>
+      <button class="numpad-btn" onclick="numpadPress('2')">2</button>
+      <button class="numpad-btn" onclick="numpadPress('3')">3</button>
+      <button class="numpad-btn minus" onclick="numpadPress('-')">−</button>
+      <button class="numpad-btn" onclick="numpadPress('0')">0</button>
+      <button class="numpad-btn del" onclick="numpadDel()">⌫</button>
+    </div>
+  </div>
+
+</div>
+
+<!-- OVERLAY HASIL -->
+<div class="overlay" id="resultOverlay" style="display:none">
+  <div class="overlay-box">
+    <div class="overlay-icon" id="resultIcon">🎉</div>
+    <div class="overlay-title" id="resultTitle">Selesai!</div>
+    <div class="overlay-sub" id="resultSub">Skor kamu: 0/8</div>
+    <div class="pembahasan-list" id="pembahasanList"></div>
+    <div class="overlay-btns">
+      <button class="btn-main" onclick="location.reload()">🔄 Main Lagi</button>
+    </div>
+  </div>
+</div>
+
+<script>
+// ===== NUMPAD =====
+function numpadPress(key) {
+  const inp = document.getElementById('answer');
+  const val = inp.value;
+  if (key === '-') {
+    // Toggle minus di depan
+    inp.value = val.startsWith('-') ? val.slice(1) : '-' + val;
+  } else {
+    inp.value = val + key;
+  }
+}
+function numpadDel() {
+  const inp = document.getElementById('answer');
+  inp.value = inp.value.slice(0, -1);
+}
+
+// ===== KADALUARSA =====
+const EXPIRY = new Date('2027-06-30T00:00:00');
+if (new Date() >= EXPIRY) {
+  document.getElementById('mainContainer').innerHTML = `
+    <div class="expired-screen">
+      <div style="font-size:3rem">⛔</div>
+      <h2>Akses Berakhir</h2>
+      <p>Game ini sudah kadaluarsa pada 30 Juni 2027.<br>Hubungi guru Anda untuk informasi lebih lanjut.</p>
+    </div>`;
+  document.querySelector('.fs-btn').style.display='none';
+}
+
+// ===== UNLOCK STATE (simpan di sessionStorage agar tidak hilang reload) =====
+// unlockedLevel: level tertinggi yang boleh dimainkan (1, 2, atau 3)
+let unlockedLevel = parseInt(sessionStorage.getItem('unlockedLevel') || '1');
+updateLevelButtons();
+
+function updateLevelButtons() {
+  [1,2,3].forEach(lv => {
+    const btn = document.getElementById('btnLevel' + lv);
+    if (!btn) return;
+    if (lv <= unlockedLevel) {
+      btn.classList.remove('locked');
+      const lbl = document.getElementById('lockLabel' + lv);
+      if (lbl) lbl.remove(); // hapus label terkunci
+    }
+  });
+}
+
+function tryLevel(lv) {
+  if (lv > unlockedLevel) {
+    const needed = lv - 1;
+    alert(`🔒 Level ${lv} terkunci!\nSelesaikan Level ${needed} dengan skor sempurna (8/8) terlebih dahulu.`);
+    return;
+  }
+  startGame(lv);
+}
+
+// ===== TEMA =====
+function setTheme(name, cls, btn) {
+  document.body.className = cls;
+  document.querySelectorAll('.theme-btn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+}
+
+// ===== FULLSCREEN =====
+function toggleFullscreen() {
+  const el = document.documentElement;
+  const req = el.requestFullscreen || el.webkitRequestFullscreen || el.mozRequestFullScreen || el.msRequestFullscreen;
+  const exitFn = document.exitFullscreen || document.webkitExitFullscreen || document.mozCancelFullScreen || document.msExitFullscreen;
+  const isFull = document.fullscreenElement || document.webkitFullscreenElement;
+  try {
+    if (!isFull) { if (req) req.call(el); }
+    else { if (exitFn) exitFn.call(document); }
+  } catch(e){}
+}
+
+// Fungsi otomatis memicu fullscreen saat game dimulai
+function triggerFullscreenOnStart() {
+  const el = document.documentElement;
+  const isFull = document.fullscreenElement || document.webkitFullscreenElement;
+  if (!isFull) {
+    const req = el.requestFullscreen || el.webkitRequestFullscreen || el.mozRequestFullScreen || el.msRequestFullscreen;
+    try { if (req) req.call(el); } catch(e){}
+  }
+}
+
+// ===== STATE =====
+let life, timeLeft, timer;
+let questions = [], currentIndex = 0, score = 0;
+let currentLevel = 1;
+// Catat jawaban siswa untuk feedback pembahasan
+let userAnswers = [];
+
+// ===== AUDIO =====
+function playBeep(freq, dur, type='sine', vol=0.3) {
+  try {
+    const ctx = new (window.AudioContext || window.webkitAudioContext)();
+    const osc = ctx.createOscillator();
+    const gain = ctx.createGain();
+    osc.connect(gain);
+    gain.connect(ctx.destination);
+    osc.type = type;
+    osc.frequency.value = freq;
+    gain.gain.setValueAtTime(vol, ctx.currentTime);
+    gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + dur);
+    osc.start(ctx.currentTime);
+    osc.stop(ctx.currentTime + dur);
+  } catch(e){}
+}
+const correctSound = () => { playBeep(880, 0.15); setTimeout(()=>playBeep(1100,0.1),120); };
+const wrongSound   = () => { playBeep(220, 0.3, 'sawtooth', 0.2); };
+const winSound     = () => { [523,659,784,1047].forEach((f,i) => setTimeout(()=>playBeep(f,0.18),i*120)); };
+const loseSound    = () => { playBeep(200, 0.5, 'square', 0.18); };
+
+// ===== GENERATE SOAL =====
+// 8 tipe soal: p+p, p+n, n+p, n+n, p-p, p-n, n-p, n-n
+// Dikocok urutannya agar tidak selalu sama
+function randPos() { return Math.floor(Math.random()*10)+1; }  // 1..10
+function randNeg() { return -(Math.floor(Math.random()*10)+1); } // -1..-10
+
+function generateQuestions() {
+  // Definisikan 8 tipe pasangan (a, b) sesuai indikator
+  const types = [
+    { a: randPos, b: randPos, op: '+' },  // p+p
+    { a: randPos, b: randNeg, op: '+' },  // p+n
+    { a: randNeg, b: randPos, op: '+' },  // n+p
+    { a: randNeg, b: randNeg, op: '+' },  // n+n
+    { a: randPos, b: randPos, op: '-' },  // p-p
+    { a: randPos, b: randNeg, op: '-' },  // p-n
+    { a: randNeg, b: randPos, op: '-' },  // n-p
+    { a: randNeg, b: randNeg, op: '-' },  // n-n
+  ];
+
+  // Kocok urutan
+  for (let i = types.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i+1));
+    [types[i], types[j]] = [types[j], types[i]];
+  }
+
+  questions = types.map(t => {
+    const a = t.a();
+    const b = t.b();
+    const op = t.op;
+    const ans = op === '+' ? a + b : a - b;
+    // Label tipe untuk pembahasan
+    const tipeA = a > 0 ? 'positif' : 'negatif';
+    const tipeB = b > 0 ? 'positif' : 'negatif';
+    const opLabel = op === '+' ? 'penjumlahan' : 'pengurangan';
+    return {
+      q: `${a} ${op} (${b})`,
+      a: ans,
+      tipe: `${opLabel} (${tipeA} ${op === '+' ? '+' : '-'} ${tipeB})`,
+      explain: `${a} ${op} (${b}) = ${ans}`
+    };
+  });
+}
+
+// ===== START GAME =====
+function startGame(level) {
+  const kelas = document.getElementById('kelas').value;
+  const no    = parseInt(document.getElementById('no').value);
+  const nama  = document.getElementById('nama').value.trim();
+
+  if (!kelas) { alert('Pilih kelas dulu!'); return; }
+  if (!no || no < 1 || no > 36) { alert('No presensi harus 1–36!'); return; }
+  if (!nama) { alert('Isi nama singkat dulu!'); return; }
+
+  // Memicu otomatis full screen saat tombol ditekan oleh user
+  triggerFullscreenOnStart();
+
+  currentLevel = level;
+  life = 2;
+  timeLeft = level === 1 ? 600 : level === 2 ? 480 : 360;
+  score = 0;
+  currentIndex = 0;
+  userAnswers = [];
+
+  generateQuestions();
+
+  document.getElementById('cardIdentitas').style.display = 'none';
+  document.getElementById('cardLevel').style.display = 'none';
+  document.getElementById('game').style.display = 'block';
+
+  clearInterval(timer);
+  timer = setInterval(() => {
+    timeLeft--;
+    updateHUD();
+    if (timeLeft <= 0) endGame('timeout');
+  }, 1000);
+
+  updateHUD();
+  renderQuestion();
+}
+
+// ===== HUD =====
+function updateHUD() {
+  document.getElementById('lifeDisplay').textContent  = '❤️'.repeat(Math.max(life,0));
+  document.getElementById('scoreDisplay').textContent = score;
+  const m = Math.floor(timeLeft/60).toString().padStart(2,'0');
+  const s = (timeLeft%60).toString().padStart(2,'0');
+  document.getElementById('timeDisplay').textContent  = `${m}:${s}`;
+  const pct = (currentIndex / 8) * 100;
+  document.getElementById('progressFill').style.width = pct + '%';
+}
+
+// ===== SOAL =====
+function renderQuestion() {
+  if (currentIndex >= questions.length) { endGame('win'); return; }
+  const q = questions[currentIndex];
+  document.getElementById('questionText').textContent = q.q + ' = ?';
+  document.getElementById('questionBadge').textContent = `Soal ${currentIndex+1} dari 8`;
+  document.getElementById('answer').value = '';
+  document.getElementById('feedback').textContent = '';
+  document.getElementById('feedback').className = 'feedback';
+  // Sembunyikan keyboard sistem di mobile agar numpad lebih nyaman
+  setTimeout(() => {
+    const inp = document.getElementById('answer');
+    inp.readOnly = true;
+    inp.focus();
+    inp.readOnly = false;
+  }, 50);
+  updateHUD();
+}
+
+// ===== CHECK =====
+function checkAnswer() {
+  const raw = document.getElementById('answer').value.trim();
+  if (raw === '' || raw === null) return;
+  // Validasi: hanya angka, tanda minus di depan, boleh ada spasi
+  if (!/^-?\d+$/.test(raw)) {
+    const fb = document.getElementById('feedback');
+    fb.textContent = '⚠️ Masukkan angka bulat!';
+    fb.className = 'feedback wrong';
+    return;
+  }
+  const user = parseInt(raw, 10);
+  const correct = questions[currentIndex].a;
+  const fb = document.getElementById('feedback');
+  const isCorrect = (user === correct);
+
+  // Simpan jawaban siswa
+  userAnswers.push({ idx: currentIndex, user, correct, isCorrect });
+
+  if (isCorrect) {
+    correctSound();
+    score++;
+    fb.textContent = '✅ Benar!';
+    fb.className = 'feedback correct';
+    document.getElementById('answer').classList.add('glow');
+    setTimeout(() => document.getElementById('answer').classList.remove('glow'), 400);
+  } else {
+    wrongSound();
+    life--;
+    fb.textContent = `❌ Salah! Jawaban: ${correct}`;
+    fb.className = 'feedback wrong';
+    document.getElementById('questionText').classList.add('shake');
+    setTimeout(() => document.getElementById('questionText').classList.remove('shake'), 400);
+    if (life <= 0) { endGame('dead'); return; }
+  }
+
+  currentIndex++;
+  setTimeout(renderQuestion, 700);
+}
+
+// ===== END GAME =====
+function endGame(reason) {
+  clearInterval(timer);
+
+  const isWin  = (reason === 'win');
+  const isDead = (reason === 'dead');
+  const isPerfect = isWin && score === 8;
+
+  if (isWin) winSound(); else loseSound();
+
+  // ===== BUKA LEVEL BERIKUTNYA JIKA SEMPURNA =====
+  if (isPerfect && currentLevel < 3) {
+    const next = currentLevel + 1;
+    if (unlockedLevel < next) {
+      unlockedLevel = next;
+      sessionStorage.setItem('unlockedLevel', unlockedLevel);
+    }
+  }
+
+  // ===== BUAT PEMBAHASAN DETAIL =====
+  const listEl = document.getElementById('pembahasanList');
+
+  let html = '';
+  questions.forEach((q, i) => {
+    const ua = userAnswers.find(u => u.idx === i);
+    let icon = '⬜'; // belum dijawab
+    let userInfo = '';
+    if (ua) {
+      icon = ua.isCorrect ? '✅' : '❌';
+      userInfo = ua.isCorrect
+        ? ''
+        : `<span style="color:var(--danger)"> (jawabanmu: ${ua.user})</span>`;
+    }
+    html += `<div style="margin-bottom:6px">
+      ${icon} <b>${i+1}.</b> ${q.explain}${userInfo}
+      <span style="color:var(--muted);font-size:0.75rem"> — ${q.tipe}</span>
+    </div>`;
+  });
+  listEl.innerHTML = html;
+
+  // ===== JUDUL & PESAN =====
+  let icon, title, sub;
+  if (isPerfect) {
+    icon  = '🏆';
+    title = 'Sempurna!';
+    sub   = `Skor: <strong>8/8</strong> — Semua benar! ${currentLevel < 3 ? `🔓 Level ${currentLevel+1} terbuka!` : '🎖️ Kamu master!'}`;
+  } else if (isWin) {
+    icon  = '🎉';
+    title = 'Selesai!';
+    sub   = `Skor: <strong>${score}/8</strong> — Selesaikan 8/8 untuk membuka level berikutnya.`;
+  } else {
+    icon  = '💀';
+    title = 'Game Over';
+    sub   = `Skor: <strong>${score}/8</strong> — ${isDead ? 'Nyawa habis!' : 'Waktu habis!'} Coba lagi!`;
+  }
+
+  document.getElementById('resultIcon').textContent  = icon;
+  document.getElementById('resultTitle').textContent = title;
+  document.getElementById('resultSub').innerHTML     = sub;
+  document.getElementById('resultOverlay').style.display = 'flex';
+
+  sendData(isWin ? 'Selesai' : 'Gagal');
+}
+
+// ===== KIRIM DATA =====
+function sendData(status) {
+  const data = {
+    timestamp : new Date().toLocaleString('id-ID'),
+    kelas     : document.getElementById('kelas').value,
+    noAbsen   : parseInt(document.getElementById('no').value),
+    nama      : document.getElementById('nama').value.trim(),
+    level     : 'Level ' + currentLevel,
+    status    : status,
+    waktu     : timeLeft,
+    nilai     : score,
+    sheetName : "Sheet2" // Ditambahkan agar Apps Script tahu data ditujukan ke Sheet2
+  };
+
+  fetch('https://script.google.com/macros/s/AKfycbwIyllya9468sFhBmTXsrpOa4gKFrVChY6uBfH2uJsIbtX_kMYdsVQ-FqDvCTbd2beK/exec', {
+    method : 'POST',
+    mode   : 'no-cors',
+    headers: { 'Content-Type': 'application/json' },
+    body   : JSON.stringify(data)
+  }).catch(err => console.warn('Send failed:', err));
+}
+</script>
+<div id="turnkey-credit"> <div style="clear: both;"> <a href="https://www.turnkeylinux.org/moodle">Moodle Appliance</a> - Powered by <a href="https://www.turnkeylinux.org">TurnKey Linux</a> </div> </div></body>
+</html>
